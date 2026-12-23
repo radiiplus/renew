@@ -51,7 +51,11 @@ function AppInner() {
   const key = routeKey(route);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    // These shells scroll their content, while the document stays pinned.
+    document.querySelectorAll<HTMLElement>('.page, .sub-main, .landing').forEach((element) => {
+      element.scrollTop = 0;
+      element.scrollLeft = 0;
+    });
   }, [key]);
 
   useEffect(() => {
@@ -70,9 +74,7 @@ function AppInner() {
   } else {
     content = (
       <MerchantShell route={route}>
-        <div className="page-enter" key={key}>
-          <MerchantRoute route={route} />
-        </div>
+        <MerchantRoute route={route} />
       </MerchantShell>
     );
   }

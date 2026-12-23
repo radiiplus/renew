@@ -457,7 +457,7 @@ img, svg {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
 }
-.page-enter { animation: pageIn 0.42s var(--ease-out) both; }
+.page-enter { display: flow-root; animation: pageIn 0.42s var(--ease-out) both; }
 
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 

@@ -64,6 +64,7 @@ svg.wallet-glyph {
   z-index: 1;
   display: grid;
   grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   height: 100vh;
   height: 100dvh;
   min-height: 0;
@@ -278,6 +279,7 @@ svg.wallet-glyph {
 }
 
 .topbar {
+  flex: none;
   position: sticky;
   top: 0;
   z-index: 60;
@@ -550,6 +552,7 @@ svg.wallet-glyph {
   flex-direction: column;
 }
 .landing-nav {
+  flex: none;
   position: sticky;
   top: 16px;
   z-index: 50;
@@ -581,7 +584,7 @@ svg.wallet-glyph {
 }
 .landing-nav-right { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
 .landing-main {
-  flex: 1;
+  flex: 1 0 auto;
   display: flex;
   flex-direction: column;
   gap: clamp(44px, 6vw, 88px);
@@ -742,6 +745,7 @@ svg.wallet-glyph {
   flex-direction: column;
 }
 .sub-header {
+  flex: none;
   position: sticky;
   top: 0;
   z-index: 60;
@@ -781,6 +785,7 @@ svg.wallet-glyph {
 .sub-main { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-gutter: stable; outline: none; }
 .sub-main:focus { outline: none; }
 .sub-container {
+  display: flow-root;
   width: 100%;
   max-width: 1280px;
   margin: 0 auto;
@@ -792,6 +797,7 @@ svg.wallet-glyph {
   align-items: center;
 }
 .sub-foot {
+  flex: none;
   width: 100%;
   max-width: 1280px;
   margin: 0 auto;
