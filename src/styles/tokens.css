@@ -69,12 +69,14 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   height: 100%;
+  max-height: 100%;
 }
 
 body {
   margin: 0;
   height: 100%;
-  min-height: 100vh;
+  max-height: 100%;
+  min-height: 0;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -88,8 +90,11 @@ body {
 }
 
 #root {
+  position: relative;
   height: 100%;
-  min-height: 100vh;
+  max-height: 100%;
+  min-height: 0;
+  overflow: hidden;
   isolation: isolate;
 }
 

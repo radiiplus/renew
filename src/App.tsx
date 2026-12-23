@@ -37,10 +37,12 @@ function MerchantRoute({ route }: { route: Route }) {
 function BootSplash() {
   return (
     <div className="boot-splash" role="status" aria-live="polite">
-      <div className="boot-mark" aria-hidden="true"><RenewMark size={56} orbit /></div>
-      <LoadingOrbit size={30} />
-      <span className="boot-label">Opening your workspace…</span>
-      <span className="boot-sub mono">STELLAR TESTNET · SOROBAN</span>
+      <div className="splash">
+        <div className="boot-mark" aria-hidden="true"><RenewMark size={56} orbit /></div>
+        <LoadingOrbit size={30} />
+        <span className="boot-label">Opening your workspace…</span>
+        <span className="boot-sub mono">STELLAR TESTNET · SOROBAN</span>
+      </div>
     </div>
   );
 }
