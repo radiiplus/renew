@@ -47,7 +47,7 @@ function dayLabel(value: string): string {
 function ActivityRow({ event }: { event: NormalizedEvent }) {
   return (
     <li>
-      <a className="ledger-row" href={`#/activity/${encodeURIComponent(event.id)}`}>
+      <a className="ledger-row" href={`/activity/${encodeURIComponent(event.id)}`}>
         <DitherTile level={event.category === 'fail' || event.category === 'charge_submitted' ? 3 : 5} className="ledger-glyph">
           <Icon name={CATEGORY_ICON[event.category]} size={16} />
         </DitherTile>

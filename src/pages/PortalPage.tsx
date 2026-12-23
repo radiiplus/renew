@@ -257,7 +257,7 @@ const HISTORY_CATEGORIES = ['charge', 'charge_submitted', 'fail', 'approve', 're
 
 function PortalHistoryRow({ event }: { event: NormalizedEvent }) {
   const icon = event.category === 'fail' ? 'alert' : event.category === 'charge_submitted' ? 'clock' : event.category === 'approve' ? 'shield' : event.category === 'cancel' ? 'pause' : event.category === 'revoke' ? 'lock' : event.category === 'subscribe' ? 'user' : 'bolt';
-  const href = event.id ? `#/activity/${encodeURIComponent(event.id)}` : undefined;
+  const href = event.id ? `/activity/${encodeURIComponent(event.id)}` : undefined;
   const inner = (
     <>
       <span className={`pay-icon pay-icon--${event.category}`} aria-hidden="true"><Icon name={icon} size={16} /></span>
@@ -334,7 +334,7 @@ export function PortalDetailPage({ id }: { id: string }) {
     return (
       <SubscriberShell active="portal">
         <div className="portal-detail page-enter">
-          <a className="back-link" href="#/portal"><Icon name="arrowLeft" size={15} /> My subscriptions</a>
+          <a className="back-link" href="/portal"><Icon name="arrowLeft" size={15} /> My subscriptions</a>
           {loading || (!loaded && !booted) ? (
             <div className="glass panel"><LoadingState label="Looking up subscriptions for this wallet…" rows={4} /></div>
           ) : (
@@ -376,7 +376,7 @@ export function PortalDetailPage({ id }: { id: string }) {
   return (
     <SubscriberShell active="portal">
       <div className="portal-detail page-enter">
-        <a className="back-link" href="#/portal"><Icon name="arrowLeft" size={15} /> My subscriptions</a>
+        <a className="back-link" href="/portal"><Icon name="arrowLeft" size={15} /> My subscriptions</a>
 
         <section className="glass glass--raised sub-hero">
           <div className="sub-hero-main">

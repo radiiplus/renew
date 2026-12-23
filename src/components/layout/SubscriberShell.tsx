@@ -29,9 +29,9 @@ export function SubscriberShell({ children, active }: { children: ReactNode; act
       <header className="sub-header">
         <div className="sub-header-inner">
           <div className="sub-header-left">
-            <RenewLogo href="#/portal" size={28} />
+            <RenewLogo href="/portal" size={28} />
             <nav className="sub-nav" aria-label="Subscriber">
-              <a className={`sub-nav-link${active === 'portal' ? ' is-active' : ''}`} href="#/portal" aria-current={active === 'portal' ? 'page' : undefined}>My subscriptions</a>
+              <a className={`sub-nav-link${active === 'portal' ? ' is-active' : ''}`} href="/portal" aria-current={active === 'portal' ? 'page' : undefined}>My subscriptions</a>
             </nav>
           </div>
           <div className="sub-header-right">

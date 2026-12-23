@@ -23,5 +23,5 @@ export async function copyText(text: string): Promise<boolean> {
 }
 
 export function checkoutLink(planId: string): string {
-  return `${window.location.origin}${window.location.pathname}#/checkout/${encodeURIComponent(planId)}`;
+  return `${window.location.origin}/checkout/${encodeURIComponent(planId)}`;
 }

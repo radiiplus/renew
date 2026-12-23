@@ -120,14 +120,14 @@ export function SubscribersPage() {
                   <div className="sub-td sub-td--who" data-label="Subscriber">
                     <Avatar name={sub.mail} size="sm" />
                     <div className="sub-who-text">
-                      <a className="sub-mail" href={`#/subscribers/${encodeURIComponent(sub.id)}`}>{sub.mail}</a>
+                      <a className="sub-mail" href={`/subscribers/${encodeURIComponent(sub.id)}`}>{sub.mail}</a>
                       <span className="mono muted">{sub.id}</span>
                     </div>
                   </div>
                   <div className="sub-td sub-td--plan" data-label="Plan">
                     {plan ? (
                       <>
-                        <a className="sub-plan-link" href={`#/plans/${encodeURIComponent(plan.id)}`}>{plan.name}</a>
+                        <a className="sub-plan-link" href={`/plans/${encodeURIComponent(plan.id)}`}>{plan.name}</a>
                         <span className="muted mono">{formatUsd(plan.amount)} {plan.currency} {interval?.per}</span>
                       </>
                     ) : (
@@ -159,7 +159,7 @@ export function SubscribersPage() {
                         Charge
                       </GlassButton>
                     )}
-                    <a className="icon-btn" href={`#/subscribers/${encodeURIComponent(sub.id)}`} aria-label={`Open subscription for ${sub.mail}`} title="Open subscription">
+                    <a className="icon-btn" href={`/subscribers/${encodeURIComponent(sub.id)}`} aria-label={`Open subscription for ${sub.mail}`} title="Open subscription">
                       <Icon name="chevronRight" size={17} />
                     </a>
                   </div>

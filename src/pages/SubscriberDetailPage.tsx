@@ -1,3 +1,4 @@
+import { navigate } from '../lib/router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useRenew } from '../state/RenewProvider';
 import type { OnChainMandate, Sub } from '../types';
@@ -27,7 +28,7 @@ function intervalLabel(seconds: number): string {
 function HistoryRow({ event, network }: { event: NormalizedEvent; network?: string }) {
   return (
     <li>
-      <a className="pay-row" href={`#/activity/${encodeURIComponent(event.id)}`}>
+      <a className="pay-row" href={`/activity/${encodeURIComponent(event.id)}`}>
         <span className={`pay-icon pay-icon--${event.category}`} aria-hidden="true">
           <Icon name={event.category === 'fail' ? 'alert' : event.category === 'charge_submitted' ? 'clock' : event.category === 'approve' ? 'shield' : event.category === 'cancel' ? 'pause' : 'bolt'} size={16} />
         </span>
@@ -80,12 +81,12 @@ export function SubscriberDetailPage({ id }: { id: string }) {
   if (!sub) {
     return (
       <div className="sub-detail">
-        <a className="back-link" href="#/subscribers"><Icon name="arrowLeft" size={15} /> All subscribers</a>
+        <a className="back-link" href="/subscribers"><Icon name="arrowLeft" size={15} /> All subscribers</a>
         <div className="glass panel">
           <EmptyState
             title="Subscription not found"
             description="This subscription may have been removed, or the link is out of date."
-            action={<GlassButton variant="primary" onClick={() => { window.location.hash = '/subscribers'; }}>Back to subscribers</GlassButton>}
+            action={<GlassButton variant="primary" onClick={() => { navigate('/subscribers'); }}>Back to subscribers</GlassButton>}
           />
         </div>
       </div>
@@ -104,7 +105,7 @@ export function SubscriberDetailPage({ id }: { id: string }) {
 
   return (
     <div className="sub-detail">
-      <a className="back-link" href="#/subscribers"><Icon name="arrowLeft" size={15} /> All subscribers</a>
+      <a className="back-link" href="/subscribers"><Icon name="arrowLeft" size={15} /> All subscribers</a>
 
       <section className="glass glass--raised sub-hero">
         <div className="sub-hero-main">
@@ -112,7 +113,7 @@ export function SubscriberDetailPage({ id }: { id: string }) {
           <div className="sub-hero-text">
             <div className="plan-badges">
               <StatusPill tone={subTone(sub.state)}>{sub.state}</StatusPill>
-              {plan && <a className="hero-plan-chip" href={`#/plans/${encodeURIComponent(plan.id)}`}><Icon name="plans" size={13} /> {plan.name} <Icon name="arrowUpRight" size={12} /></a>}
+              {plan && <a className="hero-plan-chip" href={`/plans/${encodeURIComponent(plan.id)}`}><Icon name="plans" size={13} /> {plan.name} <Icon name="arrowUpRight" size={12} /></a>}
               {sub.chain_id ? <span className="plan-interval mono">MANDATE #{sub.chain_id}</span> : <span className="plan-interval mono">NO CHAIN ID</span>}
             </div>
             <h1 className="sub-hero-title">{sub.mail}</h1>
@@ -273,7 +274,7 @@ export function SubscriberDetailPage({ id }: { id: string }) {
           </section>
 
           <section className="glass panel">
-            <SectionHead title="Receipts" description="Newest events touching this subscription." action={<a className="link-btn" href="#/activity">All activity <Icon name="arrowRight" size={13} /></a>} />
+            <SectionHead title="Receipts" description="Newest events touching this subscription." action={<a className="link-btn" href="/activity">All activity <Icon name="arrowRight" size={13} /></a>} />
             {related.length === 0 ? (
               <p className="muted panel-copy">No activity recorded for this subscription yet.</p>
             ) : (
@@ -281,7 +282,7 @@ export function SubscriberDetailPage({ id }: { id: string }) {
                 {related.slice(0, 5).map((event) => (
                   <li key={event.id} className="mini-row">
                     <span className="mini-dot" aria-hidden="true" />
-                    <a className="mini-link" href={`#/activity/${encodeURIComponent(event.id)}`}>
+                    <a className="mini-link" href={`/activity/${encodeURIComponent(event.id)}`}>
                       <span className="mini-text"><strong>{event.title}</strong><small>{formatRelative(event.time)}</small></span>
                     </a>
                     {event.hash && <HashLink hash={event.hash} network={chainInfo?.network} showCopy={false} />}

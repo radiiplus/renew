@@ -1,3 +1,4 @@
+import { navigate } from '../lib/router';
 import { useMemo, useState } from 'react';
 import { useRenew } from '../state/RenewProvider';
 import type { Plan, Sub } from '../types';
@@ -27,7 +28,7 @@ function QueueRow({ item, onCharge }: { item: QueueItem; onCharge: (sub: Sub) =>
       <div className="queue-who">
         <Avatar name={sub.mail} size="md" />
         <div className="queue-who-text">
-          <a className="queue-mail" href={`#/subscribers/${encodeURIComponent(sub.id)}`}>{sub.mail}</a>
+          <a className="queue-mail" href={`/subscribers/${encodeURIComponent(sub.id)}`}>{sub.mail}</a>
           <span className="queue-plan">
             {plan.name} · {formatUsd(plan.amount)} {currency} {interval.per}
           </span>
@@ -111,7 +112,7 @@ export function CollectionsPage() {
             <GlassButton variant="secondary" icon={<Icon name="refresh" size={15} />} loading={refreshing} onClick={() => void onRefresh()}>
               Refresh
             </GlassButton>
-            <GlassButton variant="ghost" icon={<Icon name="plans" size={15} />} onClick={() => { window.location.hash = '/plans'; }}>
+            <GlassButton variant="ghost" icon={<Icon name="plans" size={15} />} onClick={() => { navigate('/plans'); }}>
               View plans
             </GlassButton>
           </>
@@ -167,10 +168,10 @@ export function CollectionsPage() {
             description="Once a subscriber approves a checkout, their active mandate appears here with its next payment date and remaining cycles."
             action={
               <>
-                <GlassButton variant="primary" icon={<Icon name="link" size={15} />} onClick={() => { window.location.hash = '/plans'; }}>
+                <GlassButton variant="primary" icon={<Icon name="link" size={15} />} onClick={() => { navigate('/plans'); }}>
                   Share a checkout link
                 </GlassButton>
-                <GlassButton variant="ghost" icon={<Icon name="subscribers" size={15} />} onClick={() => { window.location.hash = '/subscribers'; }}>
+                <GlassButton variant="ghost" icon={<Icon name="subscribers" size={15} />} onClick={() => { navigate('/subscribers'); }}>
                   View subscribers
                 </GlassButton>
               </>

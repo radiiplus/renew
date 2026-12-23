@@ -1,29 +1,15 @@
 import { useEffect, useState } from 'react';
 import type { Route } from '../types';
 
-/** Renew uses hash based routing so deep links (checkout links, receipts,
- * subscriber portal) work on any static host without server rewrites. */
-export function getHashPath(): string {
-  if (typeof window === 'undefined') return '/';
-  const hash = window.location.hash || '';
-  if (hash.startsWith('#/')) return hash.slice(1).split('?')[0] || '/';
-  return '/';
-}
-
 export function navigate(path: string, opts: { replace?: boolean } = {}) {
-  const clean = path.startsWith('/') ? path : `/${path}`;
-  const target = `#${clean}`;
-  if (window.location.hash === target) return;
-  if (opts.replace) {
-    window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${target}`);
-    window.dispatchEvent(new HashChangeEvent('hashchange'));
-  } else {
-    window.location.hash = clean;
-  }
+  const target = hrefFor(path);
+  if (`${window.location.pathname}${window.location.search}${window.location.hash}` === target) return;
+  window.history[opts.replace ? 'replaceState' : 'pushState'](null, '', target);
+  window.dispatchEvent(new PopStateEvent('popstate'));
 }
 
 export function hrefFor(path: string): string {
-  return `#${path.startsWith('/') ? path : `/${path}`}`;
+  return path.startsWith('/') ? path : `/${path}`;
 }
 
 function decode(segment: string): string {
@@ -82,34 +68,34 @@ export function routeTitle(route: Route): string {
   }
 }
 
-/** Reads the current path plus query string from the hash (`#/settings?tab=wallet`).
- * Falls back to the real search string for legacy links. */
-export function readHashLocation(): { path: string; search: string } {
+function read(): { path: string; search: string } {
   if (typeof window === 'undefined') return { path: '/', search: '' };
-  const raw = window.location.hash.startsWith('#/') ? window.location.hash.slice(1) : '';
-  const [path, query] = raw.split('?');
-  return { path: path || '/', search: query ? `?${query}` : window.location.search };
+  return { path: window.location.pathname, search: window.location.search };
 }
 
 export function useRoute(): Route {
   const [route, setRoute] = useState<Route>(() => {
-    const loc = readHashLocation();
+    const loc = read();
     return parseRoute(loc.path, loc.search);
   });
   useEffect(() => {
     const sync = () => {
-      // Normalise legacy ?checkout=<id> links into hash routes.
-      const legacy = new URLSearchParams(window.location.search).get('checkout');
-      if (legacy && !window.location.hash.startsWith('#/checkout')) {
-        window.history.replaceState(null, '', `${window.location.pathname}#/checkout/${encodeURIComponent(legacy)}`);
-      }
-      const loc = readHashLocation();
+      const loc = read();
       setRoute(parseRoute(loc.path, loc.search));
     };
-    window.addEventListener('hashchange', sync);
+    const click = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const anchor = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
+      if (!anchor || anchor.hasAttribute('download') || (anchor.target && anchor.target !== '_self') || anchor.getAttribute('href')?.startsWith('#')) return;
+      const url = new URL(anchor.href);
+      if (url.origin !== window.location.origin || !/^\/(?:$|(?:overview|plans|subscribers|collections|activity|settings|wallet|checkout|portal)(?:\/|$))/.test(url.pathname)) return;
+      event.preventDefault();
+      navigate(`${url.pathname}${url.search}${url.hash}`);
+    };
+    document.addEventListener('click', click);
     window.addEventListener('popstate', sync);
     sync();
-    return () => { window.removeEventListener('hashchange', sync); window.removeEventListener('popstate', sync); };
+    return () => { document.removeEventListener('click', click); window.removeEventListener('popstate', sync); };
   }, []);
   return route;
 }

@@ -17,7 +17,7 @@ import { useToast } from '../components/ui/Toast';
 function PaymentRow({ event, network }: { event: NormalizedEvent; network?: string }) {
   return (
     <li>
-      <a className="pay-row" href={`#/activity/${encodeURIComponent(event.id)}`}>
+      <a className="pay-row" href={`/activity/${encodeURIComponent(event.id)}`}>
         <span className={`pay-icon pay-icon--${event.category}`} aria-hidden="true">
           <Icon name={event.category === 'fail' ? 'alert' : event.category === 'charge_submitted' ? 'clock' : 'bolt'} size={16} />
         </span>
@@ -55,7 +55,7 @@ export function PlanDetailPage({ id }: { id: string }) {
   if (!plan) {
     return (
       <div className="plan-detail">
-        <a className="back-link" href="#/plans"><Icon name="arrowLeft" size={15} /> All plans</a>
+        <a className="back-link" href="/plans"><Icon name="arrowLeft" size={15} /> All plans</a>
         <div className="glass panel">
           <EmptyState
             title="Plan not found"
@@ -111,7 +111,7 @@ export function PlanDetailPage({ id }: { id: string }) {
 
   return (
     <div className="plan-detail">
-      <a className="back-link" href="#/plans"><Icon name="arrowLeft" size={15} /> All plans</a>
+      <a className="back-link" href="/plans"><Icon name="arrowLeft" size={15} /> All plans</a>
 
       <section className="glass glass--raised plan-hero">
         <div className="plan-hero-main">
@@ -228,7 +228,7 @@ export function PlanDetailPage({ id }: { id: string }) {
                   const subCycle = cycleSummary(sub, plan.cycles);
                   return (
                     <li key={sub.id}>
-                      <a className="sub-row" href={`#/subscribers/${encodeURIComponent(sub.id)}`}>
+                      <a className="sub-row" href={`/subscribers/${encodeURIComponent(sub.id)}`}>
                         <Avatar name={sub.mail} size="sm" />
                         <span className="sub-row-main">
                           <strong>{sub.mail}</strong>

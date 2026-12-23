@@ -131,14 +131,14 @@ export function ReceiptModal({ event, onClose }: { event: NormalizedEvent | null
           </KeyValue>
           <KeyValue label="Related plan" wide>
             {event.plan ? (
-              <a className="link-btn" href={`#/plans/${encodeURIComponent(event.plan.id)}`} onClick={onClose}>
+              <a className="link-btn" href={`/plans/${encodeURIComponent(event.plan.id)}`} onClick={onClose}>
                 {event.plan.name} <span className="mono muted">({formatAmount(event.plan.amount)} {event.plan.currency})</span> <Icon name="arrowUpRight" size={13} />
               </a>
             ) : <span className="muted">Not linked to a current plan</span>}
           </KeyValue>
           <KeyValue label="Related subscriber" wide>
             {event.sub ? (
-              <a className="link-btn" href={`#/subscribers/${encodeURIComponent(event.sub.id)}`} onClick={onClose}>
+              <a className="link-btn" href={`/subscribers/${encodeURIComponent(event.sub.id)}`} onClick={onClose}>
                 {event.sub.mail} <span className="muted">· {event.sub.state}</span> <Icon name="arrowUpRight" size={13} />
               </a>
             ) : <span className="muted">Not linked to a current subscriber</span>}

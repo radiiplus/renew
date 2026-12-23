@@ -62,7 +62,7 @@ export function OverviewPage() {
     { label: 'Collected', value: formatUsd(collected), note: `${formatInteger(metric?.confirmedCharges ?? 0)} confirmed ${metric?.confirmedCharges === 1 ? 'charge' : 'charges'} · USDC`, icon: 'bolt', accent: true },
     { label: 'Active subscribers', value: formatInteger(metric?.subs ?? 0), note: metric?.pendingSubs ? `${metric.pendingSubs} awaiting allowance approval` : 'Linked mandates below their cycle cap', icon: 'subscribers' },
     { label: 'Active plans', value: formatInteger(metric?.activePlans ?? 0), note: `${metric?.draftPlans ?? 0} drafts / ${metric?.archivedPlans ?? 0} archived`, icon: 'plans' },
-    { label: 'Charges due', value: formatInteger(metric?.dueCharges ?? 0), note: `${metric?.scheduledCharges ?? 0} scheduled for later`, icon: 'collections', href: '#/collections' },
+    { label: 'Charges due', value: formatInteger(metric?.dueCharges ?? 0), note: `${metric?.scheduledCharges ?? 0} scheduled for later`, icon: 'collections', href: '/collections' },
   ];
 
   if (!overview) return (
@@ -146,7 +146,7 @@ export function OverviewPage() {
           <SectionHead
             title={<span id="recent-activity-title">Recent activity</span>}
             description="Contract events and workspace actions, newest first."
-            action={<a className="link-btn" href="#/activity">View all <Icon name="arrowRight" size={14} /></a>}
+            action={<a className="link-btn" href="/activity">View all <Icon name="arrowRight" size={14} /></a>}
           />
           {derived.sortedEvents.length === 0 ? (
             <EmptyState
@@ -159,7 +159,7 @@ export function OverviewPage() {
             <ul className="feed-list">
               {derived.sortedEvents.slice(0, 6).map((event) => (
                 <li key={event.id}>
-                  <a className="feed-row" href={`#/activity/${encodeURIComponent(event.id)}`}>
+                  <a className="feed-row" href={`/activity/${encodeURIComponent(event.id)}`}>
                     <DitherTile level={event.category === 'charge' || event.category === 'approve' || event.category === 'subscribe' || event.category === 'plan' ? 5 : 3} className="feed-glyph">
                       <Icon name={CATEGORY_ICON[event.category] || 'activity'} size={16} />
                     </DitherTile>
@@ -180,7 +180,7 @@ export function OverviewPage() {
           <SectionHead
             title={<span id="upcoming-title">Upcoming collections</span>}
             description="Active mandates ordered by next payment date."
-            action={<a className="link-btn" href="#/collections">Queue <Icon name="arrowRight" size={14} /></a>}
+            action={<a className="link-btn" href="/collections">Queue <Icon name="arrowRight" size={14} /></a>}
           />
           {derived.upcoming.length === 0 ? (
             <EmptyState
@@ -196,7 +196,7 @@ export function OverviewPage() {
                 return (
                   <li key={sub.id} className="upcoming-row">
                     <Avatar name={sub.mail} size="sm" />
-                    <a className="upcoming-main" href={`#/subscribers/${encodeURIComponent(sub.id)}`}>
+                    <a className="upcoming-main" href={`/subscribers/${encodeURIComponent(sub.id)}`}>
                       <strong>{sub.mail}</strong>
                       <span>{plan?.name} · {formatUsd(Number(plan?.amount || 0))} {intervalInfo(String(plan?.interval || 'Monthly')).per}</span>
                     </a>
@@ -239,7 +239,7 @@ export function OverviewPage() {
             <ul className="failed-list">
               {derived.failedEvents.slice(0, 3).map((event) => (
                 <li key={event.id}>
-                  <a className="failed-row" href={`#/activity/${encodeURIComponent(event.id)}`}>
+                  <a className="failed-row" href={`/activity/${encodeURIComponent(event.id)}`}>
                     <span className="failed-icon" aria-hidden="true"><Icon name="alert" size={16} /></span>
                     <span className="failed-text">
                       <strong>{event.sub?.mail || event.plan?.name || 'Charge attempt'}</strong>
@@ -265,17 +265,17 @@ export function OverviewPage() {
               <span><strong>Create a plan</strong><small>Deploy a capped subscription</small></span>
               <Icon name="arrowUpRight" size={15} className="quick-arrow" />
             </button>
-            <a className="quick-action" href="#/collections">
+            <a className="quick-action" href="/collections">
               <span className="quick-icon" aria-hidden="true"><Icon name="bolt" size={17} /></span>
               <span><strong>Charge a subscription</strong><small>{metric?.dueCharges ?? 0} due now / {metric?.scheduledCharges ?? 0} scheduled</small></span>
               <Icon name="arrowUpRight" size={15} className="quick-arrow" />
             </a>
-            <a className="quick-action" href="#/subscribers">
+            <a className="quick-action" href="/subscribers">
               <span className="quick-icon" aria-hidden="true"><Icon name="subscribers" size={17} /></span>
               <span><strong>Review subscribers</strong><small>Mandates, cycles and history</small></span>
               <Icon name="arrowUpRight" size={15} className="quick-arrow" />
             </a>
-            <a className="quick-action" href="#/portal">
+            <a className="quick-action" href="/portal">
               <span className="quick-icon" aria-hidden="true"><Icon name="repeat" size={17} /></span>
               <span><strong>Open subscriber portal</strong><small>See what subscribers see</small></span>
               <Icon name="arrowUpRight" size={15} className="quick-arrow" />

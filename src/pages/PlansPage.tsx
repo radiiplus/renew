@@ -123,7 +123,7 @@ export function PlansPage() {
                 </div>
 
                 <div className="plan-card-title">
-                  <h3><a href={`#/plans/${encodeURIComponent(plan.id)}`}>{plan.name}</a></h3>
+                  <h3><a href={`/plans/${encodeURIComponent(plan.id)}`}>{plan.name}</a></h3>
                   <p className="plan-card-id mono" title={plan.id}>{plan.id}</p>
                 </div>
 
