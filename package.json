@@ -1,6 +1,7 @@
 {
     "name": "renew-stellar",
     "private": true,
+    "license": "MIT",
     "type": "module",
     "engines": { "node": "24.x" },
     "scripts": {
@@ -11,6 +12,7 @@
         "preview": "vite preview",
         "typecheck": "tsc --noEmit",
         "test": "node --import tsx --test --test-concurrency=1 scripts/verify.ts",
+        "demo": "node scripts/demo.mjs",
         "acct": "tsx scripts/acct.ts",
         "deploy": "tsx scripts/deploy.ts",
         "probe": "tsx scripts/probe.ts",

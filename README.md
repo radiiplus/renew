@@ -96,4 +96,12 @@ The backend stages transaction metadata before the wallet signs it, then records
 - [Data behavior](docs/DATA.md)
 - [Wallet checks](docs/WALLETS.md)
 
+Run `npm run demo` for the live contract demonstration. It creates isolated Testnet accounts, funds the subscriber with 0.2 Testnet USDC from your configured development signer, and verifies allowance approval, a 0.1 USDC charge, early-charge rejection, and cancellation. It uses a 90-second period and writes public transaction evidence to `deployments/demo-<id>.json`. It does not automate the browser wallet flow. See [the demo guide](docs/demo.md) for prerequisites and interpretation.
+
+**Live contract demo passed December 23, 2026:** [public transaction and balance evidence](deployments/demo-1110964434.json). Charge: `d24acef4e64b7cb84619a84ee33965b6acd2109c5d2d859f0788204f984abd1b`.
+
 Remaining validation includes a full payment flow on the deployed app and manual checks for each supported wallet/passkey provider. Automatic maintenance scheduling must be configured separately; it is not installed by deploying the app. Distributed settlement retries and concurrent identifier allocation need further work before production use.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

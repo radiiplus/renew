@@ -1,0 +1,284 @@
+{
+  "status": "passed",
+  "mode": "live-testnet-contract",
+  "started": "2026-12-23T11:55:55.008Z",
+  "network": "TESTNET",
+  "contract": "CCXBFNE3WULEOJ256EROZ5OSU5VME2G5SNM6IXDKRKQI2RKYYRZ3JGOA",
+  "token": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+  "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+  "subscriber": "GBPOXTQFLOLJ7XPNNEGLH6YYUMHOL3MCUISVERJSGSO3KABQ6GSETIAA",
+  "merchant": "GAM4SGPWACBXX34NUFFU6U7ULLWZ2Z73C5R37LTK4VVXSFBHCCE6KGFP",
+  "keeper": "GAM4SGPWACBXX34NUFFU6U7ULLWZ2Z73C5R37LTK4VVXSFBHCCE6KGFP",
+  "plan": 1110964434,
+  "mandate": 1110964434,
+  "amount": "0.1",
+  "interval": 90,
+  "cycles": 2,
+  "steps": [
+    {
+      "name": "merchant",
+      "time": "2026-12-23T11:56:28.412Z",
+      "hash": "281399d7621d4439f4f3198c47e7f82bc642ce9064b2438c2fb6dc5a25e12eed",
+      "ledger": 6400668,
+      "status": "trustline-confirmed"
+    },
+    {
+      "name": "subscriber",
+      "time": "2026-12-23T11:56:48.417Z",
+      "hash": "61b2375114b09c256ab379f8560641e210fa0d31cf4c6df42e5cd68a9ff370a6",
+      "ledger": 6400672,
+      "status": "trustline-confirmed"
+    },
+    {
+      "name": "funding",
+      "time": "2026-12-23T11:56:53.395Z",
+      "hash": "fdf70ace3857199eabe5337f4b1ab604f9f6523bbf10e1a11195474363671a22",
+      "ledger": 6400673,
+      "status": "confirmed"
+    },
+    {
+      "name": "plan",
+      "time": "2026-12-23T11:56:58.019Z",
+      "hash": "8976242554934c3b8b14572f19c4b3e3566169272ce7e6842fcd6075d71d87cd",
+      "ledger": 6400674,
+      "status": "confirmed"
+    },
+    {
+      "name": "mandate",
+      "time": "2026-12-23T11:57:03.348Z",
+      "hash": "130dd4620e9da53c7c17f6aec077bf597a803b0964931aaf99c8e10672e7ee9c",
+      "ledger": 6400675,
+      "status": "confirmed"
+    },
+    {
+      "name": "approval",
+      "time": "2026-12-23T11:57:10.168Z",
+      "hash": "14114aa21cb09de8a0b7e139f18524a05ec274be8799f1f4967fb51b89f38073",
+      "ledger": 6400676,
+      "status": "confirmed"
+    },
+    {
+      "name": "allowance",
+      "time": "2026-12-23T11:57:10.737Z",
+      "raw": "2000000",
+      "expiry": 6401675,
+      "status": "verified"
+    },
+    {
+      "name": "charge",
+      "time": "2026-12-23T11:58:58.534Z",
+      "hash": "d24acef4e64b7cb84619a84ee33965b6acd2109c5d2d859f0788204f984abd1b",
+      "ledger": 6400698,
+      "status": "confirmed"
+    },
+    {
+      "name": "transfer",
+      "time": "2026-12-23T11:58:59.802Z",
+      "before": {
+        "subscriber": "2000000",
+        "merchant": "0"
+      },
+      "after": {
+        "subscriber": "1000000",
+        "merchant": "1000000"
+      },
+      "raw": "1000000",
+      "status": "verified-direct-transfer"
+    },
+    {
+      "name": "early",
+      "time": "2026-12-23T12:00:02.347Z",
+      "status": "rejected-in-simulation",
+      "guard": "active-funded-allowed-mandate-not-due",
+      "state": {
+        "active": true,
+        "amount": "1000000",
+        "cycles": 1,
+        "interval": "90",
+        "max_cycles": 2,
+        "merchant": "GAM4SGPWACBXX34NUFFU6U7ULLWZ2Z73C5R37LTK4VVXSFBHCCE6KGFP",
+        "next": "1798027213",
+        "subscriber": "GBPOXTQFLOLJ7XPNNEGLH6YYUMHOL3MCUISVERJSGSO3KABQ6GSETIAA",
+        "token": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+      },
+      "explicitReason": false,
+      "error": "HostError: Error(WasmVm, InvalidAction)",
+      "diagnostics": [
+        {
+          "type": "diagnostic",
+          "topics": [
+            "fn_call",
+            {
+              "0": 174,
+              "1": 18,
+              "2": 180,
+              "3": 155,
+              "4": 181,
+              "5": 22,
+              "6": 71,
+              "7": 39,
+              "8": 93,
+              "9": 241,
+              "10": 34,
+              "11": 236,
+              "12": 245,
+              "13": 210,
+              "14": 167,
+              "15": 106,
+              "16": 194,
+              "17": 104,
+              "18": 221,
+              "19": 147,
+              "20": 89,
+              "21": 228,
+              "22": 92,
+              "23": 106,
+              "24": 138,
+              "25": 160,
+              "26": 141,
+              "27": 69,
+              "28": 88,
+              "29": 196,
+              "30": 115,
+              "31": 180
+            },
+            "charge"
+          ],
+          "data": 1110964434,
+          "inSuccessfulContractCall": false
+        },
+        {
+          "contractId": "CCXBFNE3WULEOJ256EROZ5OSU5VME2G5SNM6IXDKRKQI2RKYYRZ3JGOA",
+          "type": "diagnostic",
+          "topics": [
+            "error",
+            {
+              "type": "system",
+              "errorType": "sceWasmVm",
+              "code": 6,
+              "value": "scecInvalidAction"
+            }
+          ],
+          "data": [
+            "VM call trapped: UnreachableCodeReached",
+            "charge"
+          ],
+          "inSuccessfulContractCall": false
+        }
+      ]
+    },
+    {
+      "name": "cancel",
+      "time": "2026-12-23T12:00:10.344Z",
+      "hash": "9be0254dac5c1d77b81bee264955554bddbaef68042e4a3912c4dd7139084526",
+      "ledger": 6400712,
+      "status": "confirmed"
+    },
+    {
+      "name": "state",
+      "time": "2026-12-23T12:00:11.301Z",
+      "mandate": {
+        "active": false,
+        "amount": "1000000",
+        "cycles": 1,
+        "interval": "90",
+        "max_cycles": 2,
+        "merchant": "GAM4SGPWACBXX34NUFFU6U7ULLWZ2Z73C5R37LTK4VVXSFBHCCE6KGFP",
+        "next": "1798027213",
+        "subscriber": "GBPOXTQFLOLJ7XPNNEGLH6YYUMHOL3MCUISVERJSGSO3KABQ6GSETIAA",
+        "token": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+      },
+      "status": "verified-cancelled"
+    },
+    {
+      "name": "cancelled",
+      "time": "2026-12-23T12:00:13.116Z",
+      "status": "rejected-in-simulation",
+      "guard": "inactive-mandate",
+      "state": {
+        "active": false,
+        "amount": "1000000",
+        "cycles": 1,
+        "interval": "90",
+        "max_cycles": 2,
+        "merchant": "GAM4SGPWACBXX34NUFFU6U7ULLWZ2Z73C5R37LTK4VVXSFBHCCE6KGFP",
+        "next": "1798027213",
+        "subscriber": "GBPOXTQFLOLJ7XPNNEGLH6YYUMHOL3MCUISVERJSGSO3KABQ6GSETIAA",
+        "token": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+      },
+      "explicitReason": false,
+      "error": "HostError: Error(WasmVm, InvalidAction)",
+      "diagnostics": [
+        {
+          "type": "diagnostic",
+          "topics": [
+            "fn_call",
+            {
+              "0": 174,
+              "1": 18,
+              "2": 180,
+              "3": 155,
+              "4": 181,
+              "5": 22,
+              "6": 71,
+              "7": 39,
+              "8": 93,
+              "9": 241,
+              "10": 34,
+              "11": 236,
+              "12": 245,
+              "13": 210,
+              "14": 167,
+              "15": 106,
+              "16": 194,
+              "17": 104,
+              "18": 221,
+              "19": 147,
+              "20": 89,
+              "21": 228,
+              "22": 92,
+              "23": 106,
+              "24": 138,
+              "25": 160,
+              "26": 141,
+              "27": 69,
+              "28": 88,
+              "29": 196,
+              "30": 115,
+              "31": 180
+            },
+            "charge"
+          ],
+          "data": 1110964434,
+          "inSuccessfulContractCall": false
+        },
+        {
+          "contractId": "CCXBFNE3WULEOJ256EROZ5OSU5VME2G5SNM6IXDKRKQI2RKYYRZ3JGOA",
+          "type": "diagnostic",
+          "topics": [
+            "error",
+            {
+              "type": "system",
+              "errorType": "sceWasmVm",
+              "code": 6,
+              "value": "scecInvalidAction"
+            }
+          ],
+          "data": [
+            "VM call trapped: UnreachableCodeReached",
+            "charge"
+          ],
+          "inSuccessfulContractCall": false
+        }
+      ]
+    },
+    {
+      "name": "revoke",
+      "time": "2026-12-23T12:00:24.968Z",
+      "hash": "ded03ed566289045a0378fbaae5980c06cbabfa5c1dc230473fb7b949d4cb791",
+      "ledger": 6400715,
+      "status": "confirmed"
+    }
+  ],
+  "finished": "2026-12-23T12:00:25.731Z"
+}
