@@ -1,0 +1,13 @@
+node_modules
+target*
+contracts
+deployments
+output
+.playwright-cli
+supabase
+scripts
+docs
+*.db
+*.db-*
+.env*
+*.tsbuildinfo

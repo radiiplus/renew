@@ -1,0 +1,5 @@
+import dotenv from 'dotenv';
+import { Keypair, Networks, Operation, rpc, TransactionBuilder, nativeToScVal } from '@stellar/stellar-sdk';
+dotenv.config({ path: '.env.local' });
+async function main() { const kp = Keypair.fromSecret(process.env.SIGNER_SECRET!); const s = new rpc.Server(process.env.RPC_URL || 'https://soroban-testnet.stellar.org'); const acct = await s.getAccount(kp.publicKey()); const tx = new TransactionBuilder(acct, { fee: '1000000', networkPassphrase: process.env.NETWORK_PASSPHRASE || Networks.TESTNET }).addOperation(Operation.invokeContractFunction({ contract: process.env.CONTRACT_ID!, function: 'charge', args: [nativeToScVal(2, { type: 'u32' })] })).setTimeout(180).build(); const sim = await s.simulateTransaction(tx); if (rpc.Api.isSimulationError(sim)) throw new Error(sim.error); const ready = rpc.assembleTransaction(tx, sim).build(); ready.sign(kp); const out = await s.sendTransaction(ready); console.log(JSON.stringify(out)); }
+main().catch((e) => { console.error(e); process.exit(1); });

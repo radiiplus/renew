@@ -1,0 +1,52 @@
+{
+    "name": "renew-stellar",
+    "private": true,
+    "type": "module",
+    "engines": { "node": "24.x" },
+    "scripts": {
+        "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\"",
+        "dev:web": "vite --host 0.0.0.0",
+        "dev:api": "nodemon --watch server --ext ts --exec tsx server/index.ts",
+        "build": "tsc -b && vite build",
+        "preview": "vite preview",
+        "typecheck": "tsc --noEmit",
+        "test": "node --import tsx --test --test-concurrency=1 scripts/verify.ts",
+        "acct": "tsx scripts/acct.ts",
+        "deploy": "tsx scripts/deploy.ts",
+        "probe": "tsx scripts/probe.ts",
+        "setup": "tsx scripts/setup.ts",
+        "swap": "tsx scripts/swap.ts",
+        "approve": "tsx scripts/approve.ts",
+        "charge": "tsx scripts/charge.ts",
+        "mandate": "tsx scripts/mandate.ts",
+        "cancel": "tsx scripts/cancel.ts",
+        "account": "tsx scripts/deploy-account.ts",
+        "account:init": "tsx scripts/account-init.ts"
+    },
+    "dependencies": {
+        "@creit.tech/stellar-wallets-kit": "2.8.0",
+        "@fastify/cors": "latest",
+        "@fastify/jwt": "^10.2.9",
+        "@stellar/freighter-api": "6.0.2",
+        "@stellar/stellar-sdk": "17.5.0",
+        "@stellar/varial-sdk": "7.0.0",
+        "@supabase/supabase-js": "^2.121.0",
+        "@vitejs/plugin-react": "4.3.4",
+        "dotenv": "^18.0.10",
+        "fastify": "latest",
+        "lucide-react": "latest",
+        "react": "latest",
+        "react-dom": "latest",
+        "tsx": "latest",
+        "vite": "6.1.0"
+    },
+    "devDependencies": {
+        "@types/node": "22.10.1",
+        "@types/react": "^19.3.4",
+        "@types/react-dom": "^19.3.0",
+        "concurrently": "latest",
+        "nodemon": "latest",
+        "playwright-core": "^1.66.1",
+        "typescript": "5.7.2"
+    }
+}
